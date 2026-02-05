@@ -1,0 +1,35 @@
+// 导入主题变量
+@import './themes';
+
+// 兼容性变量 - 这些是为了保持向后兼容，逐步可以迁移到新的主题变量
+$line-color: var(--border);
+$color: var(--primary);
+$color1: var(--accent);
+$color2: var(--accent-secondary);
+$color3: var(--primary-light);
+$color4: var(--primary-light);
+$color5: var(--text-primary);
+
+$sub-color: var(--text-secondary);
+$hover-color: var(--hover);
+$background-color: var(--background-primary);
+
+$font-size1: var(--font-size-lg);
+$font-size2: var(--font-size-base);
+$font-size3: var(--font-size-sm);
+$font-size4: var(--font-size-xs);
+
+// 其他项目变量
+:root {
+  --content-max-width: 1200px;
+  --sidebar-width: 320px; /* 将侧边栏宽度从300px减小到260px以避免横向溢出 */
+  --gap: var(--spacing-md);
+  --header-height: 70px;
+  --header-height-mobile: 60px;
+}
+
+// 响应式设计中使用的容器宽度
+$container-width: (
+  'default': var(--container-default),
+  'sm': var(--container-sm)
+);

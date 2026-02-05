@@ -1,0 +1,159 @@
+@import './variables';
+@import './themes';
+@import './responsive';
+
+// 应用主题变量
+:root {
+  // 默认使用亮色主题
+  @include generate-theme-vars($light-theme);
+  @include generate-font-vars;
+  @include generate-spacing-vars;
+  @include generate-container-vars;
+  @include generate-border-radius-vars;
+
+  // 其他全局变量已在variables.scss中定义
+
+  // 主题过渡效果
+  --transition-theme: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+// 暗色主题
+.dark-theme {
+  @include generate-theme-vars($dark-theme);
+
+  // 针对暗色主题的特殊覆盖样式
+  color-scheme: dark;
+}
+
+// 响应系统主题偏好
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-theme) {
+    @include generate-theme-vars($dark-theme);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--background-primary);
+  transition: var(--transition-theme);
+}
+
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: var(--transition-theme);
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+/* 主题切换按钮样式 */
+.theme-toggle {
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--background-secondary);
+  color: var(--text-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  transition: var(--transition-theme);
+
+  &:hover {
+    background-color: var(--hover);
+  }
+
+  svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+/* 响应式实用类 */
+.mobile-only {
+  display: none;
+
+  @include respond-to('sm') {
+    display: block;
+  }
+}
+
+.desktop-only {
+  display: block;
+
+  @include respond-to('sm') {
+    display: none;
+  }
+}
+
+/* 通用响应式容器 */
+.container {
+  width: var(--container-default);
+  margin: 0 auto;
+  padding: 0 var(--gap);
+
+  @include respond-to('sm') {
+    width: var(--container-sm);
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--card-background);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px var(--card-shadow);
+  transition: var(--transition-theme);
+}
+
+/* 按钮基础样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-theme);
+  border: 1px solid transparent;
+
+  &--primary {
+    background-color: var(--primary);
+    color: var(--text-inverse);
+
+    &:hover {
+      background-color: var(--primary-dark, #04183c); /* 使用CSS变量，如果不存在则使用回退值 */
+    }
+  }
+
+  &--secondary {
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    border-color: var(--border);
+
+    &:hover {
+      background-color: var(--hover);
+    }
+  }
+}

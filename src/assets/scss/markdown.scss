@@ -1,0 +1,150 @@
+@use "./variables.scss" as variables;
+
+.markdown-body {
+    line-height: 1.6;
+    color: var(--text-primary);
+    transition: var(--transition-theme);
+
+    :deep(h1),
+    :deep(h2),
+    :deep(h3),
+    :deep(h4),
+    :deep(h5),
+    :deep(h6) {
+        color: var(--text-primary);
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: 600;
+    }
+
+    :deep(h1) {
+        font-size: 2em;
+        margin-top: 0.67em;
+        margin-bottom: 0.67em;
+        padding-bottom: 0.3em;
+        border-bottom: 1px solid var(--border);
+    }
+
+    :deep(h2) {
+        font-size: 1.5em;
+        margin-top: 0.83em;
+        margin-bottom: 0.83em;
+        padding-bottom: 0.3em;
+        border-bottom: 1px solid var(--border);
+    }
+
+    :deep(h3) {
+        font-size: 1.25em;
+        margin-top: 1em;
+        margin-bottom: 1em;
+    }
+
+    :deep(h4) {
+        font-size: 1em;
+    }
+
+    :deep(h5) {
+        font-size: 0.875em;
+    }
+
+    :deep(h6) {
+        font-size: 0.85em;
+        color: var(--text-secondary);
+    }
+
+    :deep(p) {
+        margin: 1em 0;
+    }
+
+    :deep(a) {
+        color: var(--primary-light);
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+            color: var(--primary);
+        }
+    }
+
+    :deep(img) {
+        max-width: 100%;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 2px 8px var(--card-shadow);
+    }
+
+    :deep(ul),
+    :deep(ol) {
+        padding-left: 2em;
+        margin: 1em 0;
+    }
+
+    :deep(li) {
+        margin: 0.3em 0;
+    }
+
+    :deep(li > p) {
+        margin: 0.5em 0;
+    }
+
+    :deep(blockquote) {
+        margin: 1em 0;
+        padding: 0.5em 1em;
+        border-left: 4px solid var(--primary-light);
+        background-color: var(--background-secondary);
+        color: var(--text-secondary);
+    }
+
+    :deep(pre) {
+        padding: 16px;
+        overflow: auto;
+        background-color: var(--background-secondary);
+        border-radius: var(--radius-sm);
+        margin: 1em 0;
+
+        code {
+            background-color: transparent;
+            padding: 0;
+            white-space: pre;
+            color: var(--text-primary);
+        }
+    }
+
+    :deep(code) {
+        background-color: var(--background-tertiary);
+        border-radius: var(--radius-xs);
+        padding: 0.2em 0.4em;
+        font-family: monospace;
+        font-size: 85%;
+        color: var(--primary);
+    }
+
+    :deep(hr) {
+        height: 1px;
+        border: 0;
+        background-color: var(--border);
+        margin: 2em 0;
+    }
+
+    :deep(table) {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 1em 0;
+        overflow-x: auto;
+        display: block;
+    }
+
+    :deep(th),
+    :deep(td) {
+        border: 1px solid var(--border);
+        padding: 0.5em 1em;
+    }
+
+    :deep(th) {
+        font-weight: 600;
+        background-color: var(--background-secondary);
+    }
+
+    :deep(tr:nth-child(2n)) {
+        background-color: var(--background-secondary);
+    }
+}
